@@ -307,10 +307,10 @@ footer a{color:var(--on-ai)}
   <div class="head"><p class="label"><span class="kj">最新</span><span id="now-label"></span></p><h2 id="now-h"></h2><p class="lead" id="now-lead"></p></div>
   <h3 class="sub-h">Money to send</h3>
   <div class="paygrid" id="now-pay"></div>
-  <h3 class="sub-h">Decide this week</h3>
+  <div id="now-vote"><h3 class="sub-h">Decide this week</h3>
   <div class="decide" id="now-decide"></div>
   <div class="card" style="margin-top:1rem"><div class="field"><span>You are</span><div class="names" id="vme"></div></div>
-    <div style="display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin-top:.6rem"><button class="btn" type="button" id="vsave">Save my picks</button><span class="status" id="vstatus" role="status" aria-live="polite"></span></div></div>
+    <div style="display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin-top:.6rem"><button class="btn" type="button" id="vsave">Save my picks</button><span class="status" id="vstatus" role="status" aria-live="polite"></span></div></div></div>
   <h3 class="sub-h">Where everything stands</h3>
   <div class="board2" id="now-board"></div>
 </div></section>
@@ -429,6 +429,7 @@ footer a{color:var(--on-ai)}
     $('#now-pay').innerHTML = T.now.pay.map(p => `<article class="payc"><span class="to">${esc(p.to)}</span><span class="amt num">${esc(p.amt)}<small>${esc(p.sub)}</small></span><span class="by">${esc(p.by)}</span><p>${esc(p.note)}</p>${p.links ? `<div class="links">${p.links.map(l => `<a class="btn soft" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>` : ''}</article>`).join('');
     $('#now-decide').innerHTML = T.now.decide.map(d => `<fieldset class="dq" style="margin:0"><legend class="sr" style="position:absolute;left:-9999px">${esc(d.q)}</legend><h4>${esc(d.q)}</h4><p class="ctx">${esc(d.ctx)}</p>
       <div class="dopts">${d.opts.map(o => `<label class="dopt"><input type="radio" name="d-${esc(d.id)}" value="${esc(o.id)}">${o.rec ? '<span class="rec">Our pick</span>' : ''}<b>${esc(o.label)}</b>${o.price ? `<span class="p num">${esc(o.price)}</span>` : ''}<span class="s">${esc(o.sub || '')}</span>${o.url ? `<a class="small" href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.cta || 'Details ↗')}</a>` : ''}<span class="who" id="w-${esc(d.id)}-${esc(o.id)}"></span></label>`).join('')}</div></fieldset>`).join('');
+    if (!T.now.decide.length) $('#now-vote').hidden = true;
     $('#now-board').innerHTML = T.now.board.map(b => `<div class="bi ${esc(b.st)}"><span class="st">${esc(b.label)}</span><b>${esc(b.item)}</b><span class="n">${esc(b.note)}</span></div>`).join('');
   } else { $('#now').hidden = true; }
 
@@ -577,7 +578,7 @@ footer a{color:var(--on-ai)}
   refresh(); setInterval(() => { if (!document.hidden) refresh(); }, 45000);
 
   /* decisions: saved to the shared sheet as a round-5 ballot per person; tallies show names */
-  if (T.now) {
+  if (T.now && T.now.decide.length) {
     let vme = null; try { vme = localStorage.getItem('yuki-me'); } catch (e) {}
     $('#vme').innerHTML = NAMES.map(n => `<label><input type="radio" name="vme" value="${esc(n)}" ${n === vme ? 'checked' : ''}><span>${esc(n)}</span></label>`).join('');
     const setV = (m, c = '') => { const s = $('#vstatus'); s.textContent = m; s.className = 'status ' + c; };

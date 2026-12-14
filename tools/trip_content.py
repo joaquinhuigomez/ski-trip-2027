@@ -357,3 +357,46 @@ NOW['decide'].insert(0, {'id': 'stay', 'q': 'Keep Chalet Éline, or switch to a 
   'opts': [{'id': 'eline', 'label': 'Keep Chalet Éline (village centre)', 'price': '≈ £1,401', 'sub': '≈ £233 each ($1,809.98) · restaurants and bars outside the door · ski rental downstairs · 4.86 from 14 reviews · free cancel until 28 Dec', 'rec': True, 'url': 'https://www.airbnb.co.uk/rooms/48263726', 'cta': 'Listing ↗'},
            {'id': 'slopes', 'label': 'Chalet by the slopes (50 m from the gondola)', 'price': '£1,528', 'sub': '≈ £255 each · 4 bedrooms (2 twins, 2 doubles), 2 bathrooms · village centre 500 m away · new listing, no reviews yet (Superhost, 105 reviews elsewhere) · free cancel until 13 Jan', 'url': 'https://www.airbnb.co.uk/rooms/1836835493173058332?check_in=2027-01-27&check_out=2027-01-31&adults=6&currency=GBP', 'cta': 'Listing ↗'}]})
 NOW['h'] = 'Six weeks to go. Two payments, two decisions.'
+
+# ---------- 14 Dec (rev 2): Joaquin's plan — chalet charge first, then lessons, minibus + rental in early January. No votes. ----------
+A2A_URL = 'https://www.alps2alps.com/geneva-airport/geneva-to-les-carozz-grand-massif-transfer/'
+SKISET_URL = 'https://www.skiset.co.uk/ski-resort/les-carroz/shops/alain-sport'
+NOW.update({
+  'h': 'Six weeks to go. Here’s the order we book in.',
+  'lead': 'First the chalet: Airbnb charges on Sunday 20 December. Then the girls’ lessons, which Joaquin books this week. The minibus and ski rental can wait until early January; both cancel free and neither is scarce yet.',
+  'pay': [NOW['pay'][0], {**NOW['pay'][2], 'to': 'Lessons · the four girls', 'by': 'Once booked this week', 'note': 'ESI, 3 mornings 10:00–12:00, one instructor for all four. Joaquin books and pays, then adds it to “Who paid what”; the split is automatic.'}],
+  'decide': [],
+})
+NOW['pay'][0]['note'] = 'Airbnb charges Joaquin’s card in US dollars on 20 Dec; the exact pound figure is updated here that day. The booking is free to cancel until 28 Dec.'
+NOW['board'] = [
+  _b(_done, 'Flights for six', 'Paid · bags included'),
+  _b(_soon, 'Chalet Éline', f'Airbnb charges ${CH_USD:,.2f} on Sun 20 Dec · shares to Joaquin by 23 Dec'),
+  _b(_soon, 'Girls’ lessons · ESI', 'Decided: one instructor, 10:00–12:00, Thu–Sat · Joaquin books this week'),
+  _b(_later, 'Minibus Geneva ⇄ Les Carroz', 'Book by Mon 4 Jan · Alps2Alps €393.30 return'),
+  _b(_later, 'Ski rental · Skiset', 'Book by Fri 15 Jan · in our building'),
+  _b(_soon, 'GHIC card', 'Free on the NHS site; takes up to 15 working days'),
+  _b(_soon, 'Passports + insurance', 'Issued after 28 Jan 2017, valid to 1 May 2027'),
+  _b(_later, 'easyJet check-in opens', 'Mon 28 Dec, 10:40'),
+  _b(_later, 'Dinners + lift passes', 'Week of 18 January'),
+]
+for st in STEPS:
+    if st['id'] == 'lessons':
+        st.update({'title': 'Girls’ lessons · decided', 'who': 'Joaquin books', 'when': 'This week', 'lead': 'Decided: ESI Grand Massif, one private instructor for all four, 10:00–12:00 on Thu 28, Fri 29 and Sat 30 Jan, same instructor all three days. About €480 in total (€120 each). Full refund if cancelled 48 h before. Backup if ESI can’t confirm: ESF on Ski-Pro (€696, 09:00–11:00), bookable online now.'})
+    if st['id'] == 'transfer':
+        st.update({'when': 'Early January · by Mon 4 Jan', 'lead': 'Not urgent, but don’t leave it late: nothing shared or public runs from Geneva to Les Carroz on a Wednesday, so a private minivan is the only easy way up, and one big comparison site is already sold out for our dates. Price today €393.30 return (up €22 since October). Free cancellation until 24 h before, so booking early costs nothing but the deposit.',
+                   'how': 'Private, Return, Geneva Airport → Les Carroz, 6 adults, 6 suitcases, no skis. Arrival: easyJet U2 5741, Wed 27 Jan 13:15. Return pickup: Sun 31 Jan 14:00 (flight U2 8490, 18:25).'})
+    if st['id'] == 'rental':
+        st.update({'when': 'Early January · by Fri 15 Jan', 'lead': 'No rush: late January is outside the school holidays and the online prices don’t move much. Booking a week or two ahead locks everyone’s sizes and the 25–30% online discount; cancelling is free until 24 h before. Collect on Wednesday afternoon downstairs.',
+                   'how': 'One person books all six with height, weight, shoe size and level. Girls: Evolution pack + helmet (€86.80 each, 3 days). Boys: Excellence (€101.25) unless bringing their own skis.'})
+for d in DATES:
+    if d['date'] == 'This week': d.update({'what': 'Joaquin books the girls’ lessons (ESI) · GHIC if you need one'})
+    if d['date'] == 'Tue 22 Dec': d.update({'date': 'Mon 4 Jan', 'what': 'Book the minibus (Alps2Alps, €393.30 return)', 'cal': 'dec2', 'hot': True})
+DATES.insert(5, {'date': 'Fri 15 Jan', 'what': 'Book ski rental at Skiset (in our building)', 'cal': 'rental'})
+CAL['dec2'] = {'title': 'Ski trip: book the minibus (Alps2Alps)', 'start': '20270104', 'end': '20270105', 'loc': '', 'details': 'Private return Geneva ⇄ Les Carroz, 6 adults, Sunday pickup 14:00. ' + A2A_URL + ' Trip page: ' + TRIP_URL}
+CAL['rental'] = {'title': 'Ski trip: book ski rental (Skiset)', 'start': '20270115', 'end': '20270116', 'loc': '', 'details': 'Skiset Les Carroz by Rossignol, in the chalet building. ' + SKISET_URL + ' Trip page: ' + TRIP_URL}
+CAL.pop('lessons', None)
+_ORDER = ['This week', 'Sun 20 Dec', 'Wed 23 Dec', 'Sun 27 Dec', 'Mon 28 Dec', 'Mon 4 Jan', 'Fri 15 Jan', 'Week of 18 Jan', 'Wed 27 Jan', 'Sun 31 Jan']
+DATES.sort(key=lambda d: _ORDER.index(d['date']) if d['date'] in _ORDER else 99)
+for st in STEPS:
+    if st['id'] in ('passports', 'insurance'): st['when'] = 'If not done yet'
+    if st['id'] == 'ghic': st['when'] = 'If you don’t have one · apply now'
