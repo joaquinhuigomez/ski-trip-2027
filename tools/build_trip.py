@@ -25,7 +25,7 @@ CARROZ = {'url': 'https://upload.wikimedia.org/wikipedia/commons/9/96/Lescarroz.
 exec(open(os.path.join(ROOT, 'tools', 'trip_content.py')).read())  # defines STEPS, EST_GIRL, EST_BOY, EAT, CHECK, DATES, DAYS, AROUND_CARDS
 
 locked_pp = (FLIGHTS_TOTAL + CHALET_TOTAL) / 6
-girl_rows = [{'k': 'Flights, out and back', 'v': FLIGHTS_TOTAL / 6, 'how': 'Paid by Kannes · send her your share', 'tag': 'booked'},
+girl_rows = [{'k': 'Flights, out and back', 'v': FLIGHTS_TOTAL / 6, 'how': 'Booked and paid', 'tag': 'booked'},
              {'k': 'Chalet Éline, 4 nights', 'v': CHALET_TOTAL / 6, 'how': 'Paid by Joaquin (card charged 20 Dec) · send him your share', 'tag': 'booked'}] + EST_GIRL
 boy_rows = girl_rows[:2] + EST_BOY
 tot = lambda rows: sum(r['v'] for r in rows)
@@ -35,7 +35,7 @@ DATA = {
   'heroTag': 'Flights and the chalet are locked: six of us, four nights in the heart of Les Carroz, the whole Grand Massif on the doorstep. Here’s the money, what’s left to book, and the plan, all in one place.',
   'lockedLead': 'Both are paid or scheduled, and both have a safety net. Here are the details everyone needs.',
   'locked': [
-    {'k': 'Flights · booked by Kannes', 'title': 'easyJet, six seats, one booking', 'total': FLIGHTS_TOTAL, 'sub': f"£{FLIGHTS_TOTAL / 6:.2f} each · paid 17 Oct",
+    {'k': 'Flights · booked and paid', 'title': 'easyJet, six seats, one booking', 'total': FLIGHTS_TOTAL, 'sub': 'six seats, bags included · paid 17 Oct',
      'rows': [['Out', 'Wed 27 Jan · Southend 10:40 → Geneva 13:15 (T1)'], ['Bag drop', 'Southend 08:40–10:00'],
               ['Back', 'Sun 31 Jan · Geneva 18:25 → Gatwick 19:05 (North)'], ['Bag drop', 'Geneva 16:25–17:35'], ['Check-in', 'Opens Mon 28 Dec, 10:40']],
      'note': 'Cancelling was only possible in the first 24 hours (minus a fee), so these are fixed now. Not ATOL protected. Names must match passports; spelling fixes are free.',
@@ -47,16 +47,15 @@ DATA = {
      'links': [{'url': 'https://www.airbnb.co.uk/rooms/48263726', 'label': 'See the chalet ↗'}]},
   ],
   'money': {
-    'lead': 'Two bookings paid, the rest forecast. Use the list below whenever someone pays for others; it works out who owes whom with the fewest transfers.',
+    'lead': 'Joaquin books and pays; everyone pays Joaquin back. The list below keeps track: Joaquin adds each booking, and “Settle up” shows what each person owes him.',
     'lockedPP': locked_pp,
-    'tiles': [{'k': 'Paid so far', 'v': f"£{FLIGHTS_TOTAL + CHALET_TOTAL:,.0f}", 's': 'flights + chalet, for all six'},
-              {'k': 'Your share so far', 'v': f"£{locked_pp:,.0f}", 's': f"£{FLIGHTS_TOTAL / 6:.0f} flights + £{CHALET_TOTAL / 6:.0f} chalet", 'gold': True},
-              {'k': 'Still to book', 'v': str(len(STEPS)), 's': 'each with a deadline below'},
-              {'k': 'Next deadline', 'v': '25 Oct', 's': 'passports checked, insurance bought'}],
+    'tiles': [{'k': 'Pay Joaquin now', 'v': f"≈ £{CHALET_TOTAL / 6:,.0f}", 's': 'chalet share, by Wed 23 Dec', 'gold': True},
+              {'k': 'Girls, after ESI confirms', 'v': '≈ €180', 's': 'each, for all 3 mornings of 3 h (≈ €60 a day)'},
+              {'k': 'Early January', 'v': '≈ €66', 's': 'minibus share, everyone'},
+              {'k': 'Mid-January', 'v': '≈ €87', 's': 'ski rental, girls (boys ≈ €101)'}],
     'people': [{'who': 'Each girl', 'total': tot(girl_rows), 'rows': girl_rows}, {'who': 'Each boy', 'total': tot(boy_rows), 'rows': boy_rows}],
   },
   'seed': [
-    {'id': 'seed-flights', 'payer': 'Kannes', 'amount': FLIGHTS_TOTAL, 'cur': 'GBP', 'for': CREW, 'what': 'Flights for all six (easyJet)'},
     {'id': 'seed-chalet', 'payer': 'Joaquin', 'amount': CHALET_TOTAL, 'cur': 'GBP', 'for': CREW, 'what': 'Chalet Éline, 4 nights', 'note': f'${CHALET_USD:,.2f} at today’s rate; exact £ once charged on 20 Dec'},
   ],
   'now': NOW, 'nextLead': NEXT_LEAD, 'steps': STEPS,

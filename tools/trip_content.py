@@ -400,3 +400,58 @@ DATES.sort(key=lambda d: _ORDER.index(d['date']) if d['date'] in _ORDER else 99)
 for st in STEPS:
     if st['id'] in ('passports', 'insurance'): st['when'] = 'If not done yet'
     if st['id'] == 'ghic': st['when'] = 'If you don’t have one · apply now'
+
+# ---------- 14 Dec (rev 3): decided for everyone · all payments to Joaquin · lessons 3 h ----------
+LES3_EUR = 720                 # ESI estimate: 2-person 3 h ≈ €180 + €10 × 2 extra people × 3 h = €240 per morning × 3 (confirm by email)
+for row in EST_GIRL:
+    if row['k'].startswith('Lessons'):
+        row.update({'k': 'Lessons, 3 mornings × 3 h', 'v': gbp(LES3_EUR / 4), 'how': 'ESI · paid by Joaquin, send him your share'})
+for rows in (EST_GIRL, EST_BOY):
+    for row in rows:
+        if row['k'].startswith('Minibus'): row['how'] = 'Joaquin books in early January · send him your share'
+        if row['k'].startswith('Skis') or row['k'].startswith('Performance'): row['how'] = 'Skiset, in our building · Joaquin books in January'
+NOW.update({
+  'h': 'Six weeks to go. Everything is decided; here’s what to pay and when.',
+  'lead': 'Joaquin books everything and everyone pays Joaquin. First the chalet (Airbnb charges on 20 Dec), then the girls’ lessons (request sent to the ski school today), then the minibus and ski rental in early January.',
+})
+NOW['pay'] = [
+  {'to': 'Everyone → Joaquin · chalet', 'amt': f"≈ £{CH_GBP / 6:,.2f}", 'sub': f"each · ${CH_USD:,.2f} total ≈ £{CH_GBP:,.2f} at today’s rate", 'by': 'By Wed 23 Dec',
+   'note': 'Airbnb charges Joaquin’s card in US dollars on Sun 20 Dec; the exact pound figure is confirmed here that day.', 'links': [{'url': 'https://www.airbnb.co.uk/rooms/48263726', 'label': 'The chalet ↗'}]},
+  {'to': 'The four girls → Joaquin · lessons', 'amt': f"≈ €{LES3_EUR / 4:,.0f}", 'sub': f"each (≈ £{LES3_EUR / 4 * 0.835:,.0f}) · 3 mornings × 3 h, one private instructor", 'by': 'Once ESI confirms',
+   'note': 'ESI Grand Massif, 09:30–12:30 on Thu 28, Fri 29 and Sat 30 Jan, same instructor all three days. Request sent 14 Dec; the exact price comes back with their confirmation.', 'links': []},
+  {'to': 'Everyone → Joaquin · minibus', 'amt': f"≈ €{393.30 / 6:,.0f}", 'sub': f"each (≈ £{393.30 / 6 * 0.835:,.0f}) · Geneva ⇄ Les Carroz, return", 'by': 'Early January',
+   'note': 'Joaquin books Alps2Alps by Mon 4 Jan. Ski rental follows by mid-January (girls ≈ €87 each).', 'links': []},
+]
+NOW['board'] = [
+  _b(_done, 'Flights for six', 'Booked and paid'),
+  _b(_soon, 'Chalet Éline', f'Airbnb charges ${CH_USD:,.2f} on Sun 20 Dec · shares to Joaquin by 23 Dec'),
+  _b(_soon, 'Girls’ lessons · ESI', 'Request sent 14 Dec · 3 × 3 h, 09:30–12:30 · Joaquin books on confirmation'),
+  _b(_later, 'Minibus Geneva ⇄ Les Carroz', 'Joaquin books by Mon 4 Jan · Alps2Alps'),
+  _b(_later, 'Ski rental · Skiset', 'Joaquin books by Fri 15 Jan · sizes needed from everyone'),
+  _b(_soon, 'Passports + insurance + GHIC', 'Each of us, if not done yet'),
+  _b(_later, 'easyJet check-in opens', 'Mon 28 Dec, 10:40'),
+  _b(_later, 'Dinners + lift passes', 'Week of 18 January'),
+]
+for st in STEPS:
+    if st['id'] == 'lessons':
+        st.update({'title': 'Girls’ lessons', 'who': 'Joaquin books', 'when': 'Request sent 14 Dec', 'tag': 'to do',
+          'lead': 'ESI Grand Massif: one private instructor for all four, 3 hours each morning (09:30–12:30) on Thu 28, Fri 29 and Sat 30 Jan, same instructor all three days, meeting at the Kédeuze gondola. About €720 in total (€180 each), confirmed by ESI by email. Full refund if cancelled 48 h before.',
+          'opts': [st['opts'][0] | {'price': '≈ €720', 'unit': '≈ €180 each · 3 × 3 h'}], 'copy': None})
+        st.pop('copy', None)
+    if st['id'] == 'transfer':
+        st.update({'who': 'Joaquin books', 'opts': [st['opts'][0]]})
+    if st['id'] == 'rental':
+        st.update({'who': 'Joaquin books all six', 'opts': [st['opts'][0]], 'how': 'Post your height, weight, shoe size and level in the group chat by 10 Jan. Girls: Evolution pack + helmet (€86.80 each, 3 days). Boys: Excellence (€101.25) unless bringing their own skis.'})
+DAYS[1]['items'] = [['08:45', 'Breakfast, then 7-min walk to the Kédeuze gondola'], ['09:30', 'Girls: lesson 1 (3 h)'], ['09:00', 'Boys: up to Flaine and the Grandes Platières'], ['12:45', 'Lunch together on a mountain terrace'], ['14:30', 'Girls practise on the easy runs or rest'], ['19:30', 'Fondue night']]
+DAYS[2]['items'][0] = ['09:30', 'Girls: lesson 2 (3 h)']
+DAYS[3]['items'][0] = ['09:30', 'Girls: lesson 3 (3 h)']
+for d in DATES:
+    if d['date'] == 'This week': d['what'] = 'Lessons: request sent to ESI · Joaquin books on confirmation'
+    if d['date'] == 'Wed 23 Dec': d['what'] = 'Chalet shares to Joaquin (≈ £233.48 each)'
+    if d['date'] == 'Mon 4 Jan': d['what'] = 'Joaquin books the minibus (Alps2Alps)'
+    if d['date'] == 'Fri 15 Jan': d['what'] = 'Joaquin books ski rental (Skiset) · sizes to him by 10 Jan'
+CHECK[0]['when'] = 'If not done yet'
+CHECK[0]['items'] = [i for i in CHECK[0]['items'] if 'Kannes' not in i['t']]
+CHECK[1]['when'] = 'Before Christmas'
+CHECK[1]['items'] = [i for i in CHECK[1]['items'] if not i['t'].startswith('Ski sizes')] + [{'t': 'Ski sizes to Joaquin by 10 Jan (height, weight, shoe size, level)'}]
+NOW['pay'][1]['sub'] = f"each for all 3 mornings (≈ €60 a day, ≈ £{LES3_EUR / 4 * 0.835:,.0f} in total) · 3 h each morning, one private instructor"
