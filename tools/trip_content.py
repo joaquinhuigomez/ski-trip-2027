@@ -455,3 +455,11 @@ CHECK[0]['items'] = [i for i in CHECK[0]['items'] if 'Kannes' not in i['t']]
 CHECK[1]['when'] = 'Before Christmas'
 CHECK[1]['items'] = [i for i in CHECK[1]['items'] if not i['t'].startswith('Ski sizes')] + [{'t': 'Ski sizes to Joaquin by 10 Jan (height, weight, shoe size, level)'}]
 NOW['pay'][1]['sub'] = f"each for all 3 mornings (≈ €60 a day, ≈ £{LES3_EUR / 4 * 0.835:,.0f} in total) · 3 h each morning, one private instructor"
+# Pounds first everywhere in the update (FX 0.835)
+NOW['lead'] = 'Joaquin is booking everything; shares go to him. First the chalet (Airbnb charges on 20 Dec), then the girls’ lessons (request sent to the ski school today), then the minibus and ski rental in early January.'
+NOW['pay'][1].update({'amt': f"≈ £{LES3_EUR / 4 * 0.835:,.0f}", 'sub': f"each for all 3 mornings (≈ £{LES3_EUR / 4 * 0.835 / 3:,.0f} a day) · 3 h each morning, one private instructor"})
+NOW['pay'][2].update({'amt': f"≈ £{393.30 / 6 * 0.835:,.0f}", 'sub': 'each · Geneva ⇄ Les Carroz, return', 'note': f'Joaquin books Alps2Alps by Mon 4 Jan. Ski rental follows by mid-January (girls ≈ £{86.80 * 0.835:,.0f} each incl. helmet).'})
+for st in STEPS:
+    if st['id'] == 'lessons':
+        st['lead'] = st['lead'].replace('About €720 in total (€180 each)', f'About £{LES3_EUR * 0.835:,.0f} in total (≈ £{LES3_EUR / 4 * 0.835:,.0f} each, €720)')
+        st['opts'][0].update({'price': f'≈ £{LES3_EUR * 0.835:,.0f}', 'unit': f'≈ £{LES3_EUR / 4 * 0.835:,.0f} each for all 3 mornings · €720'})
