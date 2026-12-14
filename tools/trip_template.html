@@ -205,6 +205,36 @@ td.r,th.r{text-align:right}
 .check label:has(input:checked) .tx{text-decoration:line-through}
 .check a{font-size:.76rem}
 
+/* this week */
+.sub-h{font:500 .7rem/1.3 var(--f-label);letter-spacing:.2em;text-transform:uppercase;color:var(--kin);margin:2rem 0 .8rem}
+.paygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}
+.payc{background:var(--card);border:2px solid var(--kin);padding:1.1rem;display:grid;gap:.45rem;align-content:start}
+.payc .to{font:500 .62rem/1.2 var(--f-label);letter-spacing:.18em;text-transform:uppercase;color:var(--kin)}
+.payc .amt{font:500 2.3rem/1 var(--f-label)}
+.payc .amt small{font:400 .78rem/1.4 var(--f-body);color:var(--ink-2);display:block;margin-top:.35rem}
+.payc p{font-size:.82rem;color:var(--ink-2)}
+.payc .by{font-size:.8rem;color:var(--shu);font-weight:700}
+.decide{display:grid;gap:1rem}
+.dq{background:var(--card);border:1px solid var(--rule);padding:1.1rem;display:grid;gap:.7rem}
+.dq h4{font-size:1.12rem}
+.dq .ctx{font-size:.84rem;color:var(--ink-2)}
+.dopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.6rem}
+.dopt{position:relative;display:grid;gap:.25rem;padding:.8rem .9rem;border:1px solid var(--rule);background:var(--paper);cursor:pointer}
+.dopt input{position:absolute;opacity:0;pointer-events:none}
+.dopt:has(input:checked){border:2px solid var(--ai);background:var(--card)}
+.dopt:has(input:focus-visible){outline:2px solid var(--shu);outline-offset:2px}
+.dopt b{font-size:.92rem;padding-right:2.6rem}
+.dopt .p{font:500 1.15rem/1.1 var(--f-label)}
+.dopt .s{font-size:.76rem;color:var(--ink-2)}
+.dopt .rec{position:absolute;top:.6rem;right:.6rem;font:600 .52rem/1 var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--shu);border:1px solid var(--shu);padding:.25rem .35rem;border-radius:2px}
+.dopt .who{font-size:.74rem;color:var(--ok);min-height:1em}
+.board2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:.6rem}
+.bi{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--rule);padding:.75rem .9rem;display:grid;gap:.2rem}
+.bi.done{border-left-color:var(--ok)} .bi.late{border-left-color:var(--shu)} .bi.soon{border-left-color:var(--warn)} .bi.later{border-left-color:var(--ai)}
+.bi .st{font:600 .56rem/1 var(--f-label);letter-spacing:.14em;text-transform:uppercase}
+.bi.done .st{color:var(--ok)} .bi.late .st{color:var(--shu)} .bi.soon .st{color:var(--warn)} .bi.later .st{color:var(--ai)}
+.bi b{font-size:.9rem} .bi span.n{font-size:.76rem;color:var(--ink-2)}
+
 /* gear */
 .gear{display:grid;gap:.8rem}
 .gi{background:var(--card);border:1px solid var(--rule);display:grid;grid-template-columns:14rem minmax(0,1fr)}
@@ -258,7 +288,7 @@ footer a{color:var(--on-ai)}
 <body>
 <header class="bar" id="bar"><div class="wrap">
   <a class="brand" href="#top" lang="zh-Hant">滑雪團</a>
-  <nav aria-label="Sections"><a href="#locked">Booked</a><a href="#money">Money</a><a href="#next">To do</a><a href="#days">The days</a><a href="#around">Getting around</a><a href="#eat">Eat</a><a href="#gear">Gear</a><a href="#check">Checklist</a><a href="#dates">Dates</a></nav>
+  <nav aria-label="Sections"><a href="#now">This week</a><a href="#locked">Booked</a><a href="#money">Money</a><a href="#next">To do</a><a href="#days">The days</a><a href="#around">Getting around</a><a href="#eat">Eat</a><a href="#gear">Gear</a><a href="#check">Checklist</a><a href="#dates">Dates</a></nav>
 </div></header>
 
 <main>
@@ -272,6 +302,18 @@ footer a{color:var(--on-ai)}
     <div class="count"><span><b id="cd">—</b>days to go</span><span><b id="paid-pp">—</b>paid each so far</span><span><b id="left-n">—</b>things left to book</span></div>
   </div>
 </section>
+
+<section class="slide alt" id="now"><div class="wrap">
+  <div class="head"><p class="label"><span class="kj">最新</span><span id="now-label"></span></p><h2 id="now-h"></h2><p class="lead" id="now-lead"></p></div>
+  <h3 class="sub-h">Money to send</h3>
+  <div class="paygrid" id="now-pay"></div>
+  <h3 class="sub-h">Decide this week</h3>
+  <div class="decide" id="now-decide"></div>
+  <div class="card" style="margin-top:1rem"><div class="field"><span>You are</span><div class="names" id="vme"></div></div>
+    <div style="display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin-top:.6rem"><button class="btn" type="button" id="vsave">Save my picks</button><span class="status" id="vstatus" role="status" aria-live="polite"></span></div></div>
+  <h3 class="sub-h">Where everything stands</h3>
+  <div class="board2" id="now-board"></div>
+</div></section>
 
 <section class="slide dark" id="locked"><div class="wrap">
   <div class="head"><p class="label"><span class="kj">確定</span>Locked in</p><h2>The two big ones are done</h2><p class="lead" id="locked-lead"></p></div>
@@ -380,6 +422,15 @@ footer a{color:var(--on-ai)}
   $('#cd').textContent = Math.max(0, Math.ceil((new Date('2027-01-27T10:40:00Z') - new Date()) / 864e5));
   $('#paid-pp').textContent = G(T.money.lockedPP);
   $('#left-n').textContent = T.steps.length;
+
+  /* this week */
+  if (T.now) {
+    $('#now-label').textContent = T.now.label; $('#now-h').textContent = T.now.h; $('#now-lead').textContent = T.now.lead;
+    $('#now-pay').innerHTML = T.now.pay.map(p => `<article class="payc"><span class="to">${esc(p.to)}</span><span class="amt num">${esc(p.amt)}<small>${esc(p.sub)}</small></span><span class="by">${esc(p.by)}</span><p>${esc(p.note)}</p>${p.links ? `<div class="links">${p.links.map(l => `<a class="btn soft" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>` : ''}</article>`).join('');
+    $('#now-decide').innerHTML = T.now.decide.map(d => `<fieldset class="dq" style="margin:0"><legend class="sr" style="position:absolute;left:-9999px">${esc(d.q)}</legend><h4>${esc(d.q)}</h4><p class="ctx">${esc(d.ctx)}</p>
+      <div class="dopts">${d.opts.map(o => `<label class="dopt"><input type="radio" name="d-${esc(d.id)}" value="${esc(o.id)}">${o.rec ? '<span class="rec">Our pick</span>' : ''}<b>${esc(o.label)}</b>${o.price ? `<span class="p num">${esc(o.price)}</span>` : ''}<span class="s">${esc(o.sub || '')}</span>${o.url ? `<a class="small" href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.cta || 'Details ↗')}</a>` : ''}<span class="who" id="w-${esc(d.id)}-${esc(o.id)}"></span></label>`).join('')}</div></fieldset>`).join('');
+    $('#now-board').innerHTML = T.now.board.map(b => `<div class="bi ${esc(b.st)}"><span class="st">${esc(b.label)}</span><b>${esc(b.item)}</b><span class="n">${esc(b.note)}</span></div>`).join('');
+  } else { $('#now').hidden = true; }
 
   /* locked */
   $('#locked-lead').textContent = T.lockedLead;
@@ -524,6 +575,28 @@ footer a{color:var(--on-ai)}
   drawLedger();
   const refresh = () => api().then(parse).catch(() => {});
   refresh(); setInterval(() => { if (!document.hidden) refresh(); }, 45000);
+
+  /* decisions: saved to the shared sheet as a round-5 ballot per person; tallies show names */
+  if (T.now) {
+    let vme = null; try { vme = localStorage.getItem('yuki-me'); } catch (e) {}
+    $('#vme').innerHTML = NAMES.map(n => `<label><input type="radio" name="vme" value="${esc(n)}" ${n === vme ? 'checked' : ''}><span>${esc(n)}</span></label>`).join('');
+    const setV = (m, c = '') => { const s = $('#vstatus'); s.textContent = m; s.className = 'status ' + c; };
+    let votes = [];
+    const drawVotes = st => { votes = (st.ballots || []).filter(b => b.answers && b.answers.round === T.now.round);
+      T.now.decide.forEach(d => d.opts.forEach(o => { const el = document.getElementById(`w-${d.id}-${o.id}`); const who = votes.filter(b => (b.answers.picks || {})[d.id] === o.id).map(b => b.name); if (el) el.textContent = who.length ? '✓ ' + who.join(', ') : ''; }));
+      loadMine(); };
+    const loadMine = () => { const n = document.querySelector('input[name="vme"]:checked')?.value; const mine = votes.find(b => b.name === n); if (!mine) return;
+      Object.entries(mine.answers.picks || {}).forEach(([d, o]) => { const i = document.querySelector(`input[name="d-${CSS.escape(d)}"][value="${CSS.escape(o)}"]`); if (i) i.checked = true; }); };
+    $('#vme').addEventListener('change', () => { try { localStorage.setItem('yuki-me', document.querySelector('input[name="vme"]:checked').value); } catch (e) {} loadMine(); });
+    api().then(drawVotes).catch(() => {});
+    $('#vsave').addEventListener('click', async () => { const n = document.querySelector('input[name="vme"]:checked')?.value; if (!n) return setV('Tap your name first.', 'err');
+      const picks = {}; T.now.decide.forEach(d => { const v = document.querySelector(`input[name="d-${CSS.escape(d.id)}"]:checked`)?.value; if (v) picks[d.id] = v; });
+      if (!Object.keys(picks).length) return setV('Pick at least one option.', 'err');
+      $('#vsave').disabled = true; setV('Saving…');
+      const send = () => api({ name: n, type: 'ballot', answers: { round: T.now.round, picks } });
+      try { let st; try { st = await send(); } catch (x) { await new Promise(r => setTimeout(r, 1500)); st = await send(); } drawVotes(st); parse(st); setV(`Saved, ${n}. Everyone sees your picks.`, 'ok'); }
+      catch (x) { setV('Didn’t save. Try again in a minute.', 'err'); } finally { $('#vsave').disabled = false; } });
+  }
 
   const bar = $('#bar'); const onScroll = () => bar.classList.toggle('solid', scrollY > innerHeight * .6); addEventListener('scroll', onScroll, { passive: true }); onScroll();
   $('#credits').innerHTML = [...credits.values()].map(c => `<div><a href="${esc(c.page)}" target="_blank" rel="noopener">${esc(c.subject)}</a>, ${esc(c.author)}, ${esc(c.license)}</div>`).join('');

@@ -9,9 +9,11 @@ VOTE_API = 'https://script.google.com/macros/s/AKfycbx0xpQ9m3imgIU_5_4CmxtLu7ZN2
 
 CREW = ['Joaquin', 'Juan', 'Chloe', 'Kannes', 'Ina', 'Natasha']
 GIRLS = ['Chloe', 'Kannes', 'Ina', 'Natasha']
-FX = 0.87                    # £ per €, used only to convert euro entries in the ledger and estimates
+FX = 0.835                   # £ per €, open.er-api.com 14 Dec 2026 (USD/GBP 0.77397, USD/EUR 0.92692); converts euro entries and estimates
 FLIGHTS_TOTAL = 1104.80      # Kannes, easyJet, Apple Pay Amex, 17 Oct
-CHALET_TOTAL = 1359.00       # Airbnb shows $1,809.98; GBP figure is the listing price, final pound amount set when charged 20 Dec
+USD_GBP = 0.77397            # 14 Dec 2026 mid-market
+CHALET_USD = 1809.98
+CHALET_TOTAL = round(CHALET_USD * USD_GBP, 2)   # ≈ £1,400.87 before card FX fees; exact £ known when Airbnb charges on 20 Dec
 gbp = lambda eur: eur * FX
 
 photo3 = lambda key: next(p for p in P3['photos'] if key.lower() in p['subject'].lower())
@@ -38,7 +40,7 @@ DATA = {
               ['Back', 'Sun 31 Jan · Geneva 18:25 → Gatwick 19:05 (North)'], ['Bag drop', 'Geneva 16:25–17:35'], ['Check-in', 'Opens Mon 28 Dec, 10:40']],
      'note': 'Cancelling was only possible in the first 24 hours (minus a fee), so these are fixed now. Not ATOL protected. Names must match passports; spelling fixes are free.',
      'links': [{'url': 'https://www.easyjet.com/en/manage-bookings', 'label': 'Manage booking on easyJet ↗'}]},
-    {'k': 'Chalet · booked by Joaquin', 'title': 'Chalet Éline, Les Carroz centre', 'total': CHALET_TOTAL, 'sub': f"about £{CHALET_TOTAL / 6:.2f} each · card charged 20 Dec",
+    {'k': 'Chalet · booked by Joaquin', 'title': 'Chalet Éline, Les Carroz centre', 'total': CHALET_TOTAL, 'sub': f"${CHALET_USD:,.2f} ≈ £{CHALET_TOTAL:,.0f} at today’s rate · ≈ £{CHALET_TOTAL / 6:.2f} each · charged 20 Dec",
      'rows': [['Check-in', 'Wed 27 Jan from 16:00 · self check-in, smart lock'], ['Checkout', 'Sun 31 Jan by 10:00'], ['Rooms', 'Suite with own bathroom + two twin rooms + sofa bed'],
               ['Host', 'Carole · accepted, sends arrival details before we come'], ['Address', 'Released by Airbnb about a month before']],
      'note': 'Free to cancel until 16:00 (French time) on 28 December; partial refund until 16:00 on 20 January. Airbnb lists the price in dollars ($1,809.98), so the exact pound amount is set on 20 Dec.',
@@ -55,9 +57,9 @@ DATA = {
   },
   'seed': [
     {'id': 'seed-flights', 'payer': 'Kannes', 'amount': FLIGHTS_TOTAL, 'cur': 'GBP', 'for': CREW, 'what': 'Flights for all six (easyJet)'},
-    {'id': 'seed-chalet', 'payer': 'Joaquin', 'amount': CHALET_TOTAL, 'cur': 'GBP', 'for': CREW, 'what': 'Chalet Éline, 4 nights', 'note': 'card charged 20 Dec; exact £ then'},
+    {'id': 'seed-chalet', 'payer': 'Joaquin', 'amount': CHALET_TOTAL, 'cur': 'GBP', 'for': CREW, 'what': 'Chalet Éline, 4 nights', 'note': f'${CHALET_USD:,.2f} at today’s rate; exact £ once charged on 20 Dec'},
   ],
-  'nextLead': NEXT_LEAD, 'steps': STEPS,
+  'now': NOW, 'nextLead': NEXT_LEAD, 'steps': STEPS,
   'daysLead': DAYS_LEAD, 'days': DAYS,
   'around': {'lead': AROUND_LEAD, 'cards': AROUND_CARDS},
   'eat': {'lead': EAT_LEAD, 'photos': [mood('mood_fondue', 0), mood('mood_apres', 1), mood('mood_fondue', 2)], 'list': EAT},

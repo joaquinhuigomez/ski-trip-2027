@@ -1,6 +1,6 @@
 # Content for trip.html. Exec'd inside build_trip.py, so X, SKI, TF, ADM, gbp, FX are in scope.
-UPDATED = 'Sunday 18 October'
-FOOT = 'Bookings from the confirmation emails and screenshots. Prices for things not yet booked were checked on 18 Oct 2026 and are marked as estimates where the 2026/27 rates aren’t out yet.'
+UPDATED = 'Monday 14 December'
+FOOT = 'Bookings from the confirmation emails and screenshots. Lesson, minibus and rental prices re-checked live on 14 Dec 2026; other prices from 18 Oct 2026 and are marked as estimates where the 2026/27 rates aren’t out yet.'
 
 DAYS_LEAD = 'Lessons in the mornings, the whole Grand Massif in the afternoons, a proper dinner every night.'
 DAYS = [
@@ -255,3 +255,98 @@ GEAR = {
 }
 KIT_LEAD = 'The bits people forget.'
 KIT = KIT[-3:]
+
+# ---------- December update ("This week" section) ----------
+import os as _os
+LES = R('dec_lessons.json')
+LOG = R('dec_logistics.json') if _os.path.exists(_os.path.join(ROOT, 'research', 'dec_logistics.json')) else None
+CH_USD, CH_GBP = 1809.98, round(1809.98 * 0.77397, 2)
+FL_GBP = 1104.80
+ESI_EUR, ESF_EUR, GUY_EUR = 480, 696, 1164.38
+NOW = {
+  'round': 'r5',
+  'label': 'Update · Monday 14 December',
+  'h': 'Six weeks to go. Two payments, one decision.',
+  'lead': 'Airbnb charges the chalet on Sunday 20 December, so chalet shares go to Joaquin next week. The other big item is the girls’ instructor: late January is filling up, so we pick the school this week and send the request. Tap your picks below; everyone sees them.',
+  'pay': [
+    {'to': 'To Joaquin · chalet share', 'amt': f"≈ £{CH_GBP / 6:,.2f}", 'sub': f"each · ${CH_USD:,.2f} total ≈ £{CH_GBP:,.2f} at today’s rate",
+     'by': 'Send by Wed 23 Dec', 'note': 'Airbnb charges Joaquin’s card in US dollars on 20 Dec. He’ll post the receipt in the group and update the exact pound figure here the same day. Until 28 Dec the booking is still free to cancel.',
+     'links': [{'url': 'https://www.airbnb.co.uk/rooms/48263726', 'label': 'The chalet ↗'}]},
+    {'to': 'To Kannes · flights share', 'amt': f"£{FL_GBP / 6:,.2f}", 'sub': f"each · £{FL_GBP:,.2f} total, bags included",
+     'by': 'If not sent yet', 'note': 'Paid on 17 October. Already settled? Tap “Mark paid” in Settle up below so the list stays right.', 'links': []},
+    {'to': 'Lessons · the four girls', 'amt': f"≈ €{ESI_EUR / 4:,.0f}", 'sub': f"each (≈ £{ESI_EUR / 4 * 0.835:,.0f}) with our pick; €{ESF_EUR / 4:,.0f} with the backup",
+     'by': 'When the school confirms', 'note': 'ESI asks for payment by bank transfer once they confirm. Whoever pays adds it to “Who paid what” and the split is automatic.', 'links': []},
+  ],
+  'decide': [
+    {'id': 'school', 'q': 'Which school for the girls’ lessons?', 'ctx': 'One private instructor for all four, three mornings (Thu 28 – Sat 30 Jan). Live prices for exactly 4 people on our dates, checked today.',
+     'opts': [{'id': 'esi', 'label': 'ESI Grand Massif · by email', 'price': f"≈ €{ESI_EUR}", 'sub': f"€{ESI_EUR / 4:.0f} each · 5.0 from 128 reviews · full refund up to 48 h before · 10:00 start possible. Price from their published grid; they confirm by email.", 'rec': True, 'url': 'https://www.esi-grandmassif.com/carroz-fr/produits/lp-ski-snowboard.html', 'cta': 'ESI ↗'},
+              {'id': 'esf', 'label': 'ESF Les Carroz · book online now', 'price': f"€{ESF_EUR}", 'sub': f"€{ESF_EUR / 4:.0f} each · instant booking, English · 09:00–11:00 only · 90% back until 15 days before, then 50%", 'url': 'https://ski-pro.com/en/ski-lessons/france/haute-savoie/les-carroz-daraches/esf-les-carroz/private-ski-lesson-463?participants=4', 'cta': 'Ski-Pro ↗'},
+              {'id': 'guy', 'label': 'Guy C. · named instructor (Maison Sport)', 'price': f"€{GUY_EUR:,.0f}", 'sub': f"€{GUY_EUR / 4:.0f} each · 4.98 from 38 reviews · 3 h, 09:15–12:15, same person all three days · 95% back until about 6 Jan", 'url': 'https://maisonsport.com/en/profile/1253036739/guy-c', 'cta': 'Profile ↗'}]},
+    {'id': 'start', 'q': 'What time should lessons start?', 'ctx': 'Later is warmer and the gondola queue is shorter; earlier leaves a longer afternoon.',
+     'opts': [{'id': '10', 'label': '10:00 – 12:00', 'sub': 'Warmest, softer snow, relaxed breakfast. Lunch together straight after.', 'rec': True},
+              {'id': '0930', 'label': '09:30 – 11:30', 'sub': 'A middle ground.'},
+              {'id': '09', 'label': '09:00 – 11:00', 'sub': 'The only slot ESF sells online. Coldest.'}]},
+    {'id': 'length', 'q': 'How long each morning?', 'ctx': 'Near-beginners usually fade after about two hours, especially in the cold.',
+     'opts': [{'id': '2h', 'label': '2 hours', 'sub': 'Then hot chocolate and practice on the easy runs at your own pace.', 'rec': True},
+              {'id': '3h', 'label': '3 hours', 'sub': 'More progress, but tiring; most independent instructors only sell 3 h.'}]},
+  ],
+  'board': [],
+}
+_late, _soon, _later, _done = ('late', 'Overdue · do now'), ('soon', 'This week'), ('later', 'Coming up'), ('done', 'Done')
+def _b(st, item, note): return {'st': st[0], 'label': st[1], 'item': item, 'note': note}
+NOW['board'] = [
+  _b(_done, 'Flights for six', 'Kannes · £1,104.80, bags included'),
+  _b(_done, 'Chalet Éline', f'Joaquin · ${CH_USD:,.2f} charged 20 Dec'),
+  _b(_soon, 'Girls’ instructor', 'Pick above · email ESI · confirm by 22 Dec or book ESF online'),
+  _b(_soon, 'Chalet shares to Joaquin', 'After the 20 Dec charge, by 23 Dec'),
+  _b(_late, 'Minibus Geneva ⇄ Les Carroz', 'Was due 2 Dec · see “What’s left” for today’s prices'),
+  _b(_late, 'GHIC card', 'Free on the NHS site; takes up to 15 working days, so apply today'),
+  _b(_soon, 'Ski rental', 'Skiset in our building · book this week to lock sizes'),
+  _b(_soon, 'Passports + insurance', 'Everyone: issued after 28 Jan 2017, valid to 1 May 2027'),
+  _b(_later, 'easyJet check-in opens', 'Mon 28 Dec, 10:40 · passport details to Kannes'),
+  _b(_later, 'Last free-cancel day, chalet', 'Mon 28 Dec, 16:00 French time'),
+  _b(_later, 'Dinners + lift passes', 'Week of 18 January'),
+]
+
+# ---------- 14 Dec refresh of the to-do steps ----------
+TRANSFER_PP = gbp(393.30 / 6)
+for st in STEPS:
+    if st['id'] == 'transfer':
+        st.update({'when': 'Overdue · book this week', 'tag': 'to do',
+          'lead': 'Live today: the Sunday 14:00 pickup costs the same as any other time. The driver tracks the flight and waits up to an hour free on Wednesday. Suntransfers has sold out for our dates, so book while Alps2Alps still has the minivan.',
+          'opts': [{'name': 'Alps2Alps private minivan', 'price': '€393.30', 'unit': '€65.55 each · return, 6 people + 6 bags', 'note': 'Up to 8 seats. Free cancellation until 24 h before. Price up €22 since October (general fare rise).', 'url': 'https://www.alps2alps.com/geneva-airport/geneva-to-les-carozz-grand-massif-transfer/', 'rec': True, 'cta': 'Alps2Alps ↗'},
+                   {'name': 'Ski-Lifts.com private', 'price': '€422.50', 'unit': '€70.42 each · return', 'note': 'Free cancellation until 2 days before.', 'url': 'https://www.ski-lifts.com', 'cta': 'Ski-Lifts ↗'},
+                   {'name': 'Sunday only: FlixBus 14:20', 'price': '€39.74', 'unit': 'each, one way', 'note': 'No Wednesday service, so it only works paired with a private transfer up; saves nothing overall.', 'url': 'https://global.flixbus.com/bus-routes/bus-geneva-airport-les-carroz', 'cta': 'FlixBus ↗'}]})
+    if st['id'] == 'rental':
+        st.update({'when': 'This week', 'lead': 'Live today for 28–30 Jan. Book online to lock everyone’s sizes; cancelling is free until 24 h before. Skiing Sunday morning too? A 4th day adds about €150 for the group, and Intersport is then slightly cheaper.',
+          'opts': [{'name': 'Skiset Les Carroz by Rossignol', 'price': '≈ €522–550', 'unit': 'for all six, 3 days', 'note': 'In our building. Girls: beginner pack + helmet €86.80 each. Boys: Excellence €101.25 (+€13.50 helmet). 5% off for 4+ people; €1.50 admin per item.', 'url': 'https://www.skiset.co.uk/ski-resort/les-carroz/shops/alain-sport', 'rec': True, 'cta': 'Book on Skiset ↗'},
+                   {'name': 'Intersport, place de l’Ambiance', 'price': '€489.60', 'unit': 'for all six, 3 days · €522.72 for 4 days', 'note': 'Slightly cheaper; free cancellation is a paid add-on. A short walk from the chalet.', 'url': 'https://www.intersportrent.com/en/ski-rental/france/les-carroz-daraches', 'cta': 'Intersport ↗'}]})
+    if st['id'] == 'lessons':
+        st.update({'when': 'This week · confirm by 22 Dec', 'lead': 'Vote at the top of the page. Plan: Joaquin emails ESI today (draft ready, in French and English). If ESI hasn’t confirmed by 22 Dec, book the ESF slot on Ski-Pro, which is bookable online now.',
+          'opts': [{'name': 'ESI Grand Massif', 'price': '≈ €480', 'unit': '€120 each · confirm by email', 'note': '5.0 from 128 reviews. Full refund up to 48 h. Pay by bank transfer after confirmation.', 'url': 'https://www.esi-grandmassif.com/carroz-fr/produits/lp-ski-snowboard.html', 'rec': True, 'cta': 'ESI ↗'},
+                   {'name': 'ESF via Ski-Pro', 'price': '€696', 'unit': '€174 each · instant', 'note': '09:00–11:00 only, English. 90% refund until 15 days before.', 'url': 'https://ski-pro.com/en/ski-lessons/france/haute-savoie/les-carroz-daraches/esf-les-carroz/private-ski-lesson-463?participants=4', 'cta': 'Ski-Pro ↗'},
+                   {'name': 'Guy C. on Maison Sport', 'price': '€1,164', 'unit': '€291 each · 3 h mornings', 'note': '4.98 from 38 reviews; named instructor all three days.', 'url': 'https://maisonsport.com/en/profile/1253036739/guy-c', 'cta': 'Profile ↗'}],
+          'copy': LES['emails']['en'].split('\n', 1)[1].replace('[Name]\n[Phone]', 'Joaquin'), 'copyLabel': 'Email to ESI (lescarroz@esi-grandmassif.com)'})
+    if st['id'] == 'ghic':
+        st.update({'when': 'Overdue · apply today', 'lead': 'Free, NHS site only. Approval within a day, then up to 15 working days by post, so applying today still lands before we fly.'})
+for c in common_est:
+    if c['k'].startswith('Minibus'): c['v'] = TRANSFER_PP; c['tag'] = 'live'
+
+# ---------- 14 Dec: dates and calendar ----------
+CAL['lessons'] = {'title': 'Ski trip: lessons confirmed? (else book ESF online)', 'start': '20261222', 'end': '20261223', 'loc': '', 'details': 'If ESI hasn’t confirmed, book ESF Les Carroz on Ski-Pro (€696, 09:00–11:00). Trip page: ' + TRIP_URL}
+CAL['dec2'] = {'title': 'Ski trip: book minibus + ski rental', 'start': '20261216', 'end': '20261217', 'loc': '', 'details': 'Alps2Alps return €393.30 (Sunday pickup 14:00). Skiset in the chalet building. Trip page: ' + TRIP_URL}
+CAL['shares'] = {'title': 'Ski trip: send chalet share to Joaquin (≈ £233.48)', 'start': '20261223', 'end': '20261224', 'loc': '', 'details': 'Airbnb charged $1,809.98 on 20 Dec; exact £ on the trip page. Trip page: ' + TRIP_URL}
+DATES = [
+  {'date': 'This week', 'what': 'Vote on the lessons · Joaquin emails ESI · book minibus and ski rental · GHIC if you need one', 'hot': True, 'cal': 'dec2'},
+  {'date': 'Sun 20 Dec', 'what': 'Airbnb charges Joaquin’s card ($1,809.98); he posts the receipt and the exact £', 'cal': 'charge'},
+  {'date': 'Tue 22 Dec', 'what': 'Lessons confirmed, or book the ESF slot online', 'hot': True, 'cal': 'lessons'},
+  {'date': 'Wed 23 Dec', 'what': 'Chalet shares to Joaquin (≈ £233.48 each)', 'cal': 'shares'},
+  {'date': 'Sun 27 Dec', 'what': 'Airbnb sends the chalet’s exact address'},
+  {'date': 'Mon 28 Dec', 'what': 'Online check-in opens 10:40 · last day to cancel the chalet free (16:00 French time)', 'hot': True, 'cal': 'checkin'},
+  {'date': 'Week of 18 Jan', 'what': 'Boys buy Grand Massif passes; dinners booked; Carole confirms bag drop'},
+  {'date': 'Wed 27 Jan', 'what': 'Southend by 08:45 · fly 10:40 · chalet from 16:00', 'hot': True, 'cal': ['out', 'chalet']},
+  {'date': 'Sun 31 Jan', 'what': 'Checkout 10:00 · minibus 14:00 · fly 18:25', 'hot': True, 'cal': ['transfer', 'back']},
+]
+CAL.pop('deadline1', None)
+for c in CAL.values():
+    if TRIP_URL not in c['details']: c['details'] += ' Trip page: ' + TRIP_URL
