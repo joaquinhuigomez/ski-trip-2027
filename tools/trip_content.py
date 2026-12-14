@@ -350,3 +350,10 @@ DATES = [
 CAL.pop('deadline1', None)
 for c in CAL.values():
     if TRIP_URL not in c['details']: c['details'] += ' Trip page: ' + TRIP_URL
+
+# ---------- 14 Dec: stay re-check (live Airbnb + Booking.com, exact dates, 6 adults) ----------
+NOW['decide'].insert(0, {'id': 'stay', 'q': 'Keep Chalet Éline, or switch to a chalet by the gondola?',
+  'ctx': 'Re-checked live today for 27–31 Jan, 6 adults. Chalet Éline is about 500 m (6–8 min walk) from the Kédeuze gondola, where the ski school meets. Only one exact-date place is clearly closer and fits six with proper bedrooms. Everything else cheaper was a one-bedroom flat, in another village, or further from the lifts. Decide by Fri 18 Dec: if we switch, we book the new one first and cancel Éline before Airbnb charges on 20 Dec.',
+  'opts': [{'id': 'eline', 'label': 'Keep Chalet Éline (village centre)', 'price': '≈ £1,401', 'sub': '≈ £233 each ($1,809.98) · restaurants and bars outside the door · ski rental downstairs · 4.86 from 14 reviews · free cancel until 28 Dec', 'rec': True, 'url': 'https://www.airbnb.co.uk/rooms/48263726', 'cta': 'Listing ↗'},
+           {'id': 'slopes', 'label': 'Chalet by the slopes (50 m from the gondola)', 'price': '£1,528', 'sub': '≈ £255 each · 4 bedrooms (2 twins, 2 doubles), 2 bathrooms · village centre 500 m away · new listing, no reviews yet (Superhost, 105 reviews elsewhere) · free cancel until 13 Jan', 'url': 'https://www.airbnb.co.uk/rooms/1836835493173058332?check_in=2027-01-27&check_out=2027-01-31&adults=6&currency=GBP', 'cta': 'Listing ↗'}]})
+NOW['h'] = 'Six weeks to go. Two payments, two decisions.'
