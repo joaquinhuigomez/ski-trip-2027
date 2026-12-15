@@ -50,7 +50,7 @@ DATA = {
     'lead': 'Joaquin books and pays; everyone pays Joaquin back. The list below keeps track: Joaquin adds each booking, and “Settle up” shows what each person owes him.',
     'lockedPP': locked_pp,
     'tiles': [{'k': 'Chalet share · now', 'v': f"≈ £{CHALET_TOTAL / 6:,.0f}", 's': 'to Joaquin by Wed 23 Dec', 'gold': True},
-              {'k': 'Lessons · girls', 'v': f"≈ £{720 / 4 * FX:,.0f}", 's': 'each for all 3 mornings, once ESI confirms'},
+              {'k': 'Lessons · girls', 'v': f"≈ £{783 / 4 * FX:,.0f}", 's': 'each for all 3 mornings · ESF, 09:00–12:00'},
               {'k': 'Minibus · January', 'v': f"≈ £{393.30 / 6 * FX:,.0f}", 's': 'each, return'},
               {'k': 'Ski rental · January', 'v': f"≈ £{86.80 * FX:,.0f}", 's': f"girls incl. helmet · boys ≈ £{101.25 * FX:,.0f}"}],
     'people': [{'who': 'Each girl', 'total': tot(girl_rows), 'rows': girl_rows}, {'who': 'Each boy', 'total': tot(boy_rows), 'rows': boy_rows}],

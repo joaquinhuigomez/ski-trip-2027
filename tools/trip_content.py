@@ -18,7 +18,7 @@ AROUND_CARDS = ["""<h4>Chalet → slopes</h4>
 <tr><td>Bus, tourist office → Kédeuze gondola</td><td class="r num">3 min</td></tr>
 <tr><td>Walk straight to the gondola</td><td class="r num">about 10 min</td></tr>
 </tbody></table></div>
-<p class="small"><b>Rule of thumb:</b> if a bus isn’t due within 5 minutes, walk. For a 9:30 lesson, leave at 09:10.</p>
+<p class="small"><b>Rule of thumb:</b> if a bus isn’t due within 5 minutes, walk. For the 09:00 lesson, leave at 08:35 (day 1: 08:20, to buy passes).</p>
 <p class="small"><b>Skip the carrying:</b> leave skis and boots overnight at the gondola (rental shops or the ski room) and walk over in snow boots.</p>""",
 """<h4>Free ski bus, morning departures</h4>
 <p class="small">From the tourist office to the gondola, about every 10–15 min:</p>
@@ -463,3 +463,31 @@ for st in STEPS:
     if st['id'] == 'lessons':
         st['lead'] = st['lead'].replace('About €720 in total (€180 each)', f'About £{LES3_EUR * 0.835:,.0f} in total (≈ £{LES3_EUR / 4 * 0.835:,.0f} each, €720)')
         st['opts'][0].update({'price': f'≈ £{LES3_EUR * 0.835:,.0f}', 'unit': f'≈ £{LES3_EUR / 4 * 0.835:,.0f} each for all 3 mornings · €720'})
+# ---------- 15 Dec: ESI fully booked → ESF Les Carroz via Ski-Pro, live price €783 for 4, 09:00–12:00 × 3 ----------
+UPDATED = 'Tuesday 15 December'
+ESF3_EUR = 783                 # LIVE 15 Dec 2026, Ski-Pro: 28–30 Jan, Morning 09:00–12:00, 4 people, English
+ESF_URL = 'https://ski-pro.com/en/ski-lessons/france/haute-savoie/les-carroz-daraches/esf-les-carroz/private-ski-lesson-463?participants=4'
+_l_each, _l_tot = ESF3_EUR / 4 * 0.835, ESF3_EUR * 0.835
+NOW['label'] = 'Update · Tuesday 15 December'
+NOW['lead'] = 'Joaquin is booking everything; shares go to him. First the chalet (Airbnb charges on 20 Dec), then the girls’ lessons (ESI was full, so we’ve switched to ESF), then the minibus and ski rental in early January.'
+NOW['pay'][1].update({'by': 'Once booked this week', 'amt': f"≈ £{_l_each:,.0f}",
+  'sub': f"each for all 3 mornings (≈ £{_l_each / 3:,.0f} a day) · 3 h each morning, one private instructor",
+  'note': 'ESF Les Carroz, 09:00–12:00 on Thu 28, Fri 29 and Sat 30 Jan, in English, meeting at the private-lesson signs by the Kédeuze gondola. ESI was fully booked.',
+  'links': [{'url': ESF_URL, 'label': 'ESF booking ↗'}]})
+for b in NOW['board']:
+    if b['item'].startswith('Girls'):
+        b.update({'item': 'Girls’ lessons · ESF', 'note': f'ESI full · ESF 3 × 3 h, 09:00–12:00 · €{ESF3_EUR} (≈ £{_l_tot:,.0f}) · Joaquin books this week'})
+for row in EST_GIRL:
+    if row['k'].startswith('Lessons'):
+        row.update({'v': gbp(ESF3_EUR / 4), 'how': 'ESF · paid by Joaquin, send him your share'})
+for st in STEPS:
+    if st['id'] == 'lessons':
+        st.update({'when': 'Booking this week', 'lead': f'ESI Grand Massif was fully booked, so the lessons go to ESF Les Carroz, the main village school: one private instructor for all four, 3 hours each morning (09:00–12:00) on Thu 28, Fri 29 and Sat 30 Jan, in English, meeting at the private-lesson signs by the Kédeuze gondola. €{ESF3_EUR} in total, about £{_l_tot:,.0f} (≈ £{_l_each:,.0f} each). 90% back if cancelled more than 15 days ahead.',
+          'opts': [{'name': 'ESF Les Carroz (via Ski-Pro)', 'price': f'≈ £{_l_tot:,.0f}', 'unit': f'≈ £{_l_each:,.0f} each for all 3 mornings · €{ESF3_EUR}', 'note': 'Live price for our dates, checked 15 Dec. Instant booking, English-speaking instructor.', 'url': ESF_URL}]})
+for i, day in enumerate((1, 2, 3), start=1):
+    DAYS[day]['items'] = [(['09:00', f'Girls: lesson {i} (3 h)'] if it[1].startswith('Girls: lesson') else it) for it in DAYS[day]['items']]
+DAYS[1]['items'][0] = ['08:30', 'Breakfast, then 7-min walk to the Kédeuze gondola']
+for d in DATES:
+    if d['date'] == 'This week': d['what'] = 'Joaquin books the girls’ lessons (ESF, 09:00–12:00)'
+for st in STEPS:
+    if st['id'] == 'lessons': st.pop('copyLabel', None); st.pop('copy', None)
