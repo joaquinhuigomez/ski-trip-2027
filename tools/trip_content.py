@@ -491,3 +491,52 @@ for d in DATES:
     if d['date'] == 'This week': d['what'] = 'Joaquin books the girls’ lessons (ESF, 09:00–12:00)'
 for st in STEPS:
     if st['id'] == 'lessons': st.pop('copyLabel', None); st.pop('copy', None)
+# ---------- 16 Dec: ESF lessons booked (request 16 Dec, awaiting ESF confirmation) · 2026/27 ski-bus timetable ----------
+UPDATED = 'Wednesday 16 December'
+NOW['label'] = 'Update · Wednesday 16 December'
+NOW['h'] = 'Chalet and lessons are booked. Here’s each share.'
+NOW['lead'] = 'Joaquin has booked the chalet and the girls’ lessons; shares go to him by Wed 23 Dec. The minibus and ski rental follow in early January.'
+NOW['pay'][1].update({'by': 'By Wed 23 Dec', 'note': 'Booked 16 Dec with ESF Les Carroz (awaiting the school’s confirmation): 09:00–12:00 on Thu 28, Fri 29 and Sat 30 Jan, in English, meeting at the private-lesson signs by the Kédeuze gondola.', 'links': []})
+for b in NOW['board']:
+    if b['item'].startswith('Girls'):
+        b.update({'st': _done[0], 'label': _done[1], 'note': f'Booked 16 Dec · 3 × 3 h, 09:00–12:00 · €{ESF3_EUR} (≈ £{_l_tot:,.0f}) · ESF confirmation to follow'})
+for st in STEPS:
+    if st['id'] == 'lessons':
+        st.update({'title': 'Girls’ lessons · booked', 'when': 'Booked 16 Dec', 'tag': 'done',
+                   'lead': st['lead'].replace('so the lessons go to ESF Les Carroz', 'so Joaquin booked ESF Les Carroz') + ' ESF confirms the instructor by email.'})
+for d in DATES:
+    if d['date'] == 'This week': d['what'] = 'Lessons booked (ESF) · chalet + lesson shares to Joaquin by 23 Dec'
+    if d['date'] == 'Wed 23 Dec': d['what'] = f'Shares to Joaquin: chalet ≈ £{CH_GBP / 6:,.2f} each · girls also lessons ≈ £{_l_each:,.2f}'
+# Bus: 2026/27 timetable (lescarroz.com, published Dec 2026). Tourist-office stop → Télécabine (Kédeuze) is 3 min.
+AROUND_LEAD = 'The chalet is next to the tourist office, where every free ski bus stops. The bus to the gondola takes 3 minutes; walking in ski boots takes 10–15.'
+AROUND_CARDS[0] = """<h4>Chalet → slopes</h4>
+<div class="tw"><table><thead><tr><th>Route</th><th class="r">Time</th></tr></thead><tbody>
+<tr><td>Walk to the ski-bus stop at the tourist office</td><td class="r num">2 min</td></tr>
+<tr><td>Free bus, tourist office → Kédeuze gondola</td><td class="r num">3 min</td></tr>
+<tr><td>Walk to the gondola in ski boots</td><td class="r num">10–15 min</td></tr>
+</tbody></table></div>
+<p class="small"><b>For the 09:00 lesson:</b> take the <b>08:33</b> bus (at the gondola 08:36). Backup: 08:45 (at the gondola 08:47, tight). <b>Day 1:</b> the 08:16 or 08:19 bus, to buy passes first.</p>
+<p class="small"><b>Skip the carrying:</b> the gondola has ski lockers (consignes à skis); leave skis and boots there overnight and ride the bus in snow boots.</p>"""
+AROUND_CARDS[1] = """<h4>Free ski bus, mornings (Thu 28 – Sat 30 Jan)</h4>
+<p class="small">Tourist office → gondola, any line:</p>
+<p class="num" style="font:500 1rem/1.9 var(--f-label)">08:03 · 08:16 · 08:19 · <b>08:33</b> · 08:45 · 08:58 · 09:10 · 09:19 · 09:35 · 09:43</p>
+<p class="small">Back from the gondola to the tourist office: 12:23 · 12:28 · 12:50 · 12:53 · 12:54 · 13:08, then about every 20–30 min until 19:00. Skis allowed on board; scan the QR code at the stop for live times.</p>
+<p class="small muted">Official 2026/27 timetable. Late January runs the quieter schedule, so buses come every 20–25 min per line, not every 5.</p>
+<div class="links"><a class="btn soft" href="https://www.lescarroz.com/navettes-skibus/" target="_blank" rel="noopener">Ski-bus page ↗</a><a class="btn soft" href="https://www.lescarroz.com/content/uploads/2026/12/documentation-SKIBUS27-FR.pdf" target="_blank" rel="noopener">Timetable PDF ↗</a></div>"""
+DAYS[1]['items'][0] = ['08:16', 'Free bus from the tourist office to the gondola (3 min); buy passes']
+for day in (2, 3):
+    if not any(it[1].startswith('Bus') for it in DAYS[day]['items']):
+        DAYS[day]['items'].insert(0, ['08:33', 'Bus from the tourist office to the gondola'])
+# Actual card charge for the lessons, 16 Dec: £655.55
+LES_GBP = 655.55
+NOW['pay'][1].update({'amt': f"£{LES_GBP / 4:,.2f}", 'sub': f"each for all 3 mornings · £{LES_GBP:,.2f} charged, split by 4 · 3 h each morning, one private instructor"})
+for b in NOW['board']:
+    if b['item'].startswith('Girls'): b['note'] = f'Booked 16 Dec · 3 × 3 h, 09:00–12:00 · £{LES_GBP:,.2f} paid · ESF confirmation to follow'
+for row in EST_GIRL:
+    if row['k'].startswith('Lessons'): row['v'] = round(LES_GBP / 4, 2)
+for st in STEPS:
+    if st['id'] == 'lessons':
+        st['lead'] = st['lead'].replace(f'€{ESF3_EUR} in total, about £{_l_tot:,.0f} (≈ £{_l_each:,.0f} each)', f'£{LES_GBP:,.2f} charged (€{ESF3_EUR}), £{LES_GBP / 4:,.2f} each')
+        st['opts'][0].update({'price': f'£{LES_GBP:,.2f}', 'unit': f'£{LES_GBP / 4:,.2f} each for all 3 mornings · paid'})
+for d in DATES:
+    if d['date'] == 'Wed 23 Dec': d['what'] = f'Shares to Joaquin: chalet ≈ £{CH_GBP / 6:,.2f} each · girls also lessons £{LES_GBP / 4:,.2f}'

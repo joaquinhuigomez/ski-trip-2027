@@ -47,15 +47,16 @@ DATA = {
      'links': [{'url': 'https://www.airbnb.co.uk/rooms/48263726', 'label': 'See the chalet ↗'}]},
   ],
   'money': {
-    'lead': 'Joaquin books and pays; everyone pays Joaquin back. The list below keeps track: Joaquin adds each booking, and “Settle up” shows what each person owes him.',
+    'lead': 'Joaquin books and pays; shares go to him. The list below keeps track: Joaquin adds each booking, and “Settle up” shows what each person owes him.',
     'lockedPP': locked_pp,
     'tiles': [{'k': 'Chalet share · now', 'v': f"≈ £{CHALET_TOTAL / 6:,.0f}", 's': 'to Joaquin by Wed 23 Dec', 'gold': True},
-              {'k': 'Lessons · girls', 'v': f"≈ £{783 / 4 * FX:,.0f}", 's': 'each for all 3 mornings · ESF, 09:00–12:00'},
+              {'k': 'Lessons · girls · booked', 'v': f"£{655.55 / 4:,.2f}", 's': 'each, to Joaquin by Wed 23 Dec', 'gold': True},
               {'k': 'Minibus · January', 'v': f"≈ £{393.30 / 6 * FX:,.0f}", 's': 'each, return'},
               {'k': 'Ski rental · January', 'v': f"≈ £{86.80 * FX:,.0f}", 's': f"girls incl. helmet · boys ≈ £{101.25 * FX:,.0f}"}],
     'people': [{'who': 'Each girl', 'total': tot(girl_rows), 'rows': girl_rows}, {'who': 'Each boy', 'total': tot(boy_rows), 'rows': boy_rows}],
   },
   'seed': [
+    {'id': 'seed-lessons', 'payer': 'Joaquin', 'amount': 655.55, 'cur': 'GBP', 'for': GIRLS, 'what': 'ESF private lessons, 3 × 3 h', 'note': 'Charged 16 Dec (€783)'},
     {'id': 'seed-chalet', 'payer': 'Joaquin', 'amount': CHALET_TOTAL, 'cur': 'GBP', 'for': CREW, 'what': 'Chalet Éline, 4 nights', 'note': f'${CHALET_USD:,.2f} at today’s rate; exact £ once charged on 20 Dec'},
   ],
   'now': NOW, 'nextLead': NEXT_LEAD, 'steps': STEPS,
