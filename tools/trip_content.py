@@ -540,3 +540,25 @@ for st in STEPS:
         st['opts'][0].update({'price': f'£{LES_GBP:,.2f}', 'unit': f'£{LES_GBP / 4:,.2f} each for all 3 mornings · paid'})
 for d in DATES:
     if d['date'] == 'Wed 23 Dec': d['what'] = f'Shares to Joaquin: chalet ≈ £{CH_GBP / 6:,.2f} each · girls also lessons £{LES_GBP / 4:,.2f}'
+# ---------- 16 Dec (later): minibus booked with Alps2Alps, €393.30 return → one combined transfer by 23 Dec ----------
+BUS_EUR = 393.30
+_bus_each = BUS_EUR * 0.835 / 6
+NOW['h'] = 'Chalet, lessons and minibus are booked. One transfer covers it all.'
+NOW['lead'] = 'Joaquin has booked the chalet, the girls’ lessons and the Geneva minibus. Please send your share to him by Wed 23 Dec; ski rental follows in January.'
+NOW['pay'][2].update({'to': 'Everyone → Joaquin · minibus', 'amt': f"≈ £{_bus_each:,.2f}", 'sub': f"each · €{BUS_EUR:,.2f} return, Geneva ⇄ Les Carroz", 'by': 'By Wed 23 Dec',
+  'note': 'Alps2Alps private minivan: pickup at Geneva Airport after the 13:15 landing on Wed 27 Jan; from the chalet at 14:00 on Sun 31 Jan. Ski rental follows by mid-January.', 'links': []})
+for b in NOW['board']:
+    if b['item'].startswith('Minibus'): b.update({'st': _done[0], 'label': _done[1], 'note': 'Booked 16 Dec · Alps2Alps · Wed after landing, Sun 14:00 from the chalet'})
+for rows in (EST_GIRL, EST_BOY):
+    for row in rows:
+        if row['k'].startswith('Minibus'): row.update({'v': round(_bus_each, 2), 'how': 'Alps2Alps · booked, paid by Joaquin'})
+for st in STEPS:
+    if st['id'] == 'transfer': st.update({'title': 'Minibus · booked', 'when': 'Booked 16 Dec', 'tag': 'done'})
+for d in DATES:
+    if d['date'] == 'This week': d['what'] = 'Lessons and minibus booked · shares to Joaquin by 23 Dec'
+    if d['date'] == 'Mon 4 Jan': d['what'] = 'Minibus already booked (Alps2Alps)'
+    if d['date'] == 'Wed 23 Dec': d['what'] = 'One transfer to Joaquin: chalet + minibus each, girls also lessons'
+DATES = [d for d in DATES if d['date'] != 'Mon 4 Jan']
+for d in DATES:
+    if d.get('cal') == 'dec2': d['cal'] = 'shares'
+CAL.pop('dec2', None)
