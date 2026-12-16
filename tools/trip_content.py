@@ -562,3 +562,6 @@ DATES = [d for d in DATES if d['date'] != 'Mon 4 Jan']
 for d in DATES:
     if d.get('cal') == 'dec2': d['cal'] = 'shares'
 CAL.pop('dec2', None)
+# Link the village guide from Getting around and the This-week lead
+AROUND_CARDS[0] += '<div class="links" style="margin-top:.6rem"><a class="btn" href="village.html">Village guide: passes, rental, food, fun →</a></div>'
+NOW['lead'] += ' New: the village guide (link in Getting around) covers the gondola, passes, rental, restaurants and things to do.'
